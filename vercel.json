@@ -3,27 +3,9 @@
   "name": "wapas-merchant-portal",
   "cleanUrls": true,
   "trailingSlash": false,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/login",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/shop",
-      "destination": "/commerce_shop.html"
-    },
-    {
-      "source": "/static/:path*",
-      "destination": "/:path*"
-    },
-    {
-      "source": "/s/:slug",
-      "destination": "https://wapas-backend.onrender.com/s/:slug"
-    },
-    {
-      "source": "/pay/:path*",
-      "destination": "https://wapas-backend.onrender.com/pay/:path*"
-    },
     {
       "source": "/api/:path*",
       "destination": "https://wapas-backend.onrender.com/api/:path*"
@@ -34,7 +16,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/$1"
+      "destination": "/index.html"
     }
   ],
   "headers": [

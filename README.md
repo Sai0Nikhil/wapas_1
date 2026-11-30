@@ -1,9 +1,10 @@
 # Wapas: Voice Bol-Khata & Autonomous Merchant OS
 
+[![Framework](https://img.shields.io/badge/Framework-Vite%20%2B%20React%2019-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Styling](https://img.shields.io/badge/Styling-Tailwind%20CSS%20v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Wispr Flow Track](https://img.shields.io/badge/Wispr%20Flow-Build%20for%20India%20Voice%20Track-00BAF2?style=for-the-badge)](https://hackos.scaler.com/wispr/dashboard.html)
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Production%20Live-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://wapas-merchant-portal.vercel.app)
-[![Standalone Frontend](https://img.shields.io/badge/Architecture-Zero%20Dependency%20Static%20OS-16A34A?style=for-the-badge)](#zero-configuration-vercel-hosting)
-[![Video Walkthrough](https://img.shields.io/badge/Walkthrough-1080p%20Full%20HD-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](wapas_live_website_walkthrough.mp4)
+[![Walkthrough Video](https://img.shields.io/badge/Walkthrough-1080p%20Full%20HD-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](wapas_live_website_walkthrough.mp4)
 
 > **Wispr Flow × Scaler AI Hackathon · Build for India (Voice Track)**  
 > **Team:** Rushmanth Nalluri · Sai Nikhil Vukka (KL University)  
@@ -14,23 +15,24 @@
 
 ---
 
-## ⚡ Zero-Configuration Vercel Hosting
+## ✨ Inbuilt Interactive Evaluator Tour (Try in 60s)
 
-This repository (`wapas_1`) is an **independent, zero-dependency frontend bundle** engineered specifically for effortless static hosting on **Vercel**:
+To allow judges to experience every module without typing or setup, the portal features a **1-Click Guided Evaluator Tour** (click the **"✨ Try Inbuilt Examples"** button in the header):
 
-- **Instant 1-Click Import:** Simply link this GitHub repository (`Sai0Nikhil/wapas_1`) in the Vercel dashboard. No build command or install command is required.
-- **Root-Level Static Assets:** `index.html` sits directly at the root alongside `app.css`, `app.js`, and `payment-chime.wav`.
-- **Zero Login Friction:** Boots straight into the 5-module merchant workspace with preloaded mock Kirana store data.
-- **Fail-Safe Offline-First State:** The entire business logic (itemized cart drawer, credit ledger calculations, Sarkar AI copilot multi-lingual responses, and voice transcription simulation) runs completely client-side in the browser, even if no backend server is connected.
-- **Seamless Cloud Proxying:** Preconfigured `vercel.json` automatically proxies `/api/*` and `/khata/*` to the live cloud backend (`https://wapas-backend.onrender.com`) when available, and gracefully falls back to deterministic client-side evaluation when offline.
+| Scenario | What It Simulates | Expected Output |
+|---|---|---|
+| **1. Hands-Free Voice Bol-Khata** | Merchant speaks: *"Ramesh bhai ko 250 ka tel udhaar diya, aur unhone pichla 50 rupaye jama karwaya"* | Realtime wave ingestion → Sarvam semantic parsing → Debit ₹250 / Credit ₹50 / Net +₹200 → Ramesh Kumar ledger updated → 4G Soundbox chime |
+| **2. Rush-Hour Counter POS Billing** | Rapid item checkout of staples (Atta ₹245 + Tata Salt ₹28) | Itemized cart drawer opens → Total ₹273 calculated → Dynamic Paytm UPI QR code modal with dual-tone audio chime |
+| **3. Autonomous Recovery Tower** | High-value failed payment Case `#CS-8921` (₹6,500 by Suresh Gupta) | Triggers Rule `R-OWNER-LIMIT` (>₹5,000 threshold) → Relationship-preserving Hindi WhatsApp reminder preview → 1-click owner approval token |
+| **4. Sarkar AI Retail Copilot** | Spoken inquiry: *"Aaj ka hisaab aur low stock batao"* | Bilingual pulse breakdown (sales, uncollected credit) → Low stock alert for Atta → Interactive vendor restocking card |
 
 ---
 
 ## 🎙️ The Voice-First Innovation: Bol-Khata
 
-At a busy Kirana counter, a merchant's hands are constantly occupied measuring staples, weighing produce, and packing groceries. Typing credit entries on a touchscreen halts checkout flow.
+At an Indian grocery counter, a merchant's hands are physically occupied measuring lentils, pouring oil, and packing staples. When customers say *"khate mein likh lena"* (put it on my tab), typing on a touchscreen keyboard halts checkout. 
 
-**Wapas Bol-Khata** enables hands-free ledger recording via a 2-second voice flow:
+**Wapas Bol-Khata** replaces fragile paper slips (*parchis*) with a 2-second hands-free voice flow:
 
 ```
 [Merchant Speaks at Counter]
@@ -38,28 +40,28 @@ At a busy Kirana counter, a merchant's hands are constantly occupied measuring s
                            │
                            ▼
              [Wispr Flow Voice Ingestion]
-        (Ultra-low latency vernacular speech capture)
+        (Ultra-low latency streaming vernacular ASR)
                            │
                            ▼
-          [Sarvam Indic Semantic Parsing]
-   (Extracts: Customer: Ramesh, Debit: ₹250, Credit: ₹50, Net: +₹200)
+          [Sarvam-105B Indic Semantic Parsing]
+   (Extracts: Customer, Debit ₹250, Credit ₹50, Net +₹200)
                            │
                            ▼
-             [Append-Only Ledger Sync]
+             [Append-Only SQLite Ledger Sync]
         (Balances updated, credit aging re-projected)
                            │
                            ▼
-          [Loud Paytm Soundbox / Audio Confirmation]
+          [Loud Paytm Soundbox / TTS Confirmation]
  "Ramesh Kumar ke khate mein net ₹200 joda gaya. Ab kul baaki ₹650 hai."
 ```
 
 ### Try Sample Voice Dictations in the Portal:
-In the web portal under the **Khata** tab, click **`🎙️ Bol-Khata (Voice)`**:
+In the web portal under the **Khata** tab, click **`🎙️ Bol-Khata (Voice Entry)`**:
 1. *"Ramesh bhai ko 250 ka tel udhaar diya, aur unhone pichla 50 rupaye jama karwaya"*
 2. *"Suresh Gowda ne 500 rupaye pichla udhaar jama kiya"*
 3. *"Girish Hegde ko 300 ka rashan udhaar likho"*
 
-*(You can speak through your microphone via the Web Speech API or click the instant sample phrase buttons for 1-click evaluation without a microphone).*
+*(You can either speak through your microphone or click the instant sample phrase buttons for 1-click evaluation without a microphone).*
 
 ---
 
@@ -75,12 +77,16 @@ In the web portal under the **Khata** tab, click **`🎙️ Bol-Khata (Voice)`**
 
 ---
 
-## 🎥 Demo Video & Pitch Deck Deliverables
+## 🚀 Easy Hosting on Vercel
 
-- **Git-Playable Walkthrough Video:** [`wapas_live_website_walkthrough.mp4`](wapas_live_website_walkthrough.mp4) (2m 14s, 1080p Full HD with Indian English voiceover)
-- **Official Pitch Deck:** [`Wapas_Wispr_Voice_Khata_Pitch_Deck.pdf`](Wapas_Wispr_Voice_Khata_Pitch_Deck.pdf) (0.87 MB vector PDF, 10 text-dense slides following evaluator rules)
-- **Narration Transcript:** [`demo_transcript.txt`](demo_transcript.txt) (Plaintext)
-- **Subtitle Captions:** [`demo_transcript.srt`](demo_transcript.srt) (Synced SubRip format)
+This repository is optimized for zero-config Vercel deployment:
+
+1. Import this repository (`Sai0Nikhil/wapas_1`) into **[Vercel](https://vercel.com/new)**.
+2. Vercel automatically detects **Vite**:
+   - **Framework Preset:** Vite
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Click **Deploy**. Complete build and deployment finishes in ~15 seconds.
 
 ---
 
@@ -88,16 +94,31 @@ In the web portal under the **Khata** tab, click **`🎙️ Bol-Khata (Voice)`**
 
 ```
 wapas_1/
-├── index.html                             # Main 5-module merchant portal (Billing, Recovery, Khata, Sarkar, Soundbox)
-├── app.css                                # Kirana design system tokens & responsive layouts
-├── app.js                                 # Complete client state, voice parsing, cart math & audio chimes
-├── commerce_shop.html                     # Customer-facing storefront
-├── login.html                             # Store authentication interface
-├── login.js                               # Authentication state management
-├── payment-chime.wav                      # Authentic Paytm Soundbox audio notification
-├── vercel.json                            # Vercel deployment configuration & API proxying
-├── Wapas_Wispr_Voice_Khata_Pitch_Deck.pdf # Official 10-slide Hackathon Pitch Deck
-├── wapas_live_website_walkthrough.mp4     # 1080p Live Walkthrough Video (2m 14s)
+├── index.html                             # Vite HTML entry point
+├── package.json                           # Dependencies (React 19, Lucide, Tailwind, Vite)
+├── vite.config.js                         # Vite + Tailwind + React configuration
+├── vercel.json                            # Vercel deployment & API proxying rules
+├── public/
+│   ├── payment-chime.wav                  # Authentic Paytm Soundbox audio notification
+│   ├── Wapas_Wispr_Voice_Khata_Pitch_Deck.pdf # Pitch Deck PDF (0.87 MB)
+│   └── wapas_live_website_walkthrough.mp4     # Demo Walkthrough Video (1080p)
+├── src/
+│   ├── main.jsx                           # React root mount
+│   ├── App.jsx                            # Core shell, navbar, tabs, toasts & footer
+│   ├── index.css                          # Tailwind CSS imports & Kirana animations
+│   ├── context/
+│   │   └── StoreContext.jsx               # Unified state (catalog, cart, khata, recovery, soundbox)
+│   ├── components/
+│   │   ├── InbuiltExamplesTour.jsx        # 1-Click Interactive Guided Tour Modal
+│   │   ├── Navbar.jsx                     # Top navigation, status pill & tour trigger
+│   │   ├── PosBilling.jsx                 # Module 1: POS Billing & Dynamic QR Modal
+│   │   ├── RecoveryTower.jsx              # Module 2: Recovery Control Tower & Reminders
+│   │   ├── KhataLedger.jsx                # Module 3: Bol-Khata Ledger & Voice Modal
+│   │   ├── SarkarCopilot.jsx              # Module 4: Sarkar AI Copilot Chat (Multi-lingual)
+│   │   └── SoundboxLive.jsx               # Module 5: Soundbox 4G Telemetry Stream
+│   └── utils/
+│       ├── sound.js                       # Web Audio API Paytm chime synth & TTS
+│       └── voiceParser.js                 # Client-side phonetic & regex voice parser
 ├── demo_transcript.txt                    # Plaintext video narration transcript
 ├── demo_transcript.srt                    # Synced SubRip subtitle file
 └── README.md                              # Project documentation & evaluator guide
