@@ -141,8 +141,8 @@ export function StoreProvider({ children }) {
     }
   ]);
 
-  // 7. Active Navigation Tab
-  const [activeTab, setActiveTab] = useState("billing"); // 'billing' | 'recovery' | 'khata' | 'sarkar' | 'soundbox'
+  // 7. Active Navigation Tab ('landing' | 'billing' | 'recovery' | 'khata' | 'sarkar' | 'soundbox')
+  const [activeTab, setActiveTab] = useState("landing");
 
   // 8. Toast Banner
   const [toast, setToast] = useState(null);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, ShieldAlert, BookOpen, Bot, Radio, Sparkles } from 'lucide-react';
+import { Home, ShoppingBag, ShieldAlert, BookOpen, Bot, Radio, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function Navbar({ onOpenTour }) {
@@ -9,6 +9,7 @@ export default function Navbar({ onOpenTour }) {
   const pendingCasesCount = cases.filter(c => c.status === "AWAITING_OWNER").length;
 
   const tabs = [
+    { id: "landing", label: "Overview", icon: Home },
     { id: "billing", label: "POS Billing", icon: ShoppingBag, badge: cartCount > 0 ? cartCount : null },
     { id: "recovery", label: "Recovery Tower", icon: ShieldAlert, badge: pendingCasesCount > 0 ? pendingCasesCount : null, badgeColor: "bg-amber-500" },
     { id: "khata", label: "Bol-Khata Ledger", icon: BookOpen },
@@ -20,9 +21,12 @@ export default function Navbar({ onOpenTour }) {
     <header className="sticky top-0 z-40 bg-[#0B1C30] text-white border-b border-slate-800 shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0051D5] to-[#00BAF2] flex items-center justify-center font-black text-white text-lg shadow-sm">
+          {/* Brand (clickable to home) */}
+          <div
+            onClick={() => setActiveTab("landing")}
+            className="flex items-center gap-3 cursor-pointer group"
+          >
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0051D5] to-[#00BAF2] flex items-center justify-center font-black text-white text-lg shadow-sm group-hover:scale-105 transition-transform">
               W
             </div>
             <div>

@@ -6,6 +6,7 @@ import RecoveryTower from './components/RecoveryTower';
 import KhataLedger from './components/KhataLedger';
 import SarkarCopilot from './components/SarkarCopilot';
 import SoundboxLive from './components/SoundboxLive';
+import LandingPage from './components/LandingPage';
 import InbuiltExamplesTour from './components/InbuiltExamplesTour';
 import { FileText, Video, Sparkles, CheckCircle, GitBranch } from 'lucide-react';
 
@@ -56,6 +57,7 @@ function AppContent() {
 
       {/* Main View Area */}
       <main className="flex-1">
+        {activeTab === "landing" && <LandingPage onOpenTour={() => setIsTourOpen(true)} />}
         {activeTab === "billing" && <PosBilling />}
         {activeTab === "recovery" && <RecoveryTower />}
         {activeTab === "khata" && <KhataLedger />}
