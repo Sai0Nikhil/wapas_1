@@ -89,6 +89,28 @@ This repository is optimized for zero-config Vercel deployment:
 
 ---
 
+## 🐳 1-Command Local Docker Run
+
+For evaluators or judges who prefer running via Docker with zero host dependencies (no Node.js required):
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Sai0Nikhil/wapas_1.git
+cd wapas_1
+
+# 2. Boot production container (Multi-stage build with lightweight Nginx)
+docker compose up -d
+
+# 3. Open in browser:
+http://localhost:8085
+```
+
+- **Multi-stage build**: Compiles Vite React 19 app and serves with Nginx Alpine.
+- **Zero Secrets Needed**: Runs 100% offline-first out of the box.
+- **Integrated Healthcheck**: Automatically monitors container readiness.
+
+---
+
 ## 📂 Repository File Structure
 
 ```
