@@ -28,7 +28,7 @@ function AppContent() {
             </span>
             <span className="font-bold text-cyan-200">Evaluator Note:</span>
             <span className="text-slate-200">
-              New to Wapas? Try our 1-click guided interactive tour to test Bol-Khata, POS, Recovery & Copilot in 60s.
+              New to Wapas? Try our 1-click guided interactive tour to test Bol-Khata, Recovery, Copilot & Soundbox in 60s.
             </span>
           </div>
 

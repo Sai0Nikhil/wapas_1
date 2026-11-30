@@ -36,9 +36,11 @@ export default function SarkarCopilot() {
     }
   };
 
-  const handleSend = (query = null) => {
+  const [isThinking, setIsThinking] = useState(false);
+
+  const handleSend = async (query = null) => {
     const text = query || inputText;
-    if (!text.trim()) return;
+    if (!text.trim() || isThinking) return;
 
     const userMessage = {
       sender: "user",
@@ -46,10 +48,45 @@ export default function SarkarCopilot() {
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    const newHistory = [...sarkarHistory, userMessage];
-    setSarkarHistory(newHistory);
+    setSarkarHistory(prev => [...prev, userMessage]);
     setInputText("");
+    setIsThinking(true);
 
+    try {
+      // 1. Query Sarvam AI Indic LLM via Vercel serverless function
+      const res = await fetch("/api/sarvam", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "chat",
+          message: text,
+          language: activeLang
+        })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && data.reply) {
+          const botMessage = {
+            sender: "bot",
+            text: data.reply,
+            proposal: data.proposal,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            isLiveSarvam: true
+          };
+          setSarkarHistory(prev => [...prev, botMessage]);
+          if (enableTts) {
+            speakHindi(data.reply.replace(/[*#•]/g, ""));
+          }
+          setIsThinking(false);
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn("Sarvam API unreachable, falling back to local Kirana engine:", err);
+    }
+
+    // 2. High-precision fallback when Sarvam key is not yet set in Vercel
     setTimeout(() => {
       const q = text.toLowerCase();
       const currentPack = langResponses[activeLang] || langResponses.hi;
@@ -75,7 +112,8 @@ export default function SarkarCopilot() {
         sender: "bot",
         text: replyText,
         proposal,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isLiveSarvam: false
       };
 
       setSarkarHistory(prev => [...prev, botMessage]);
@@ -83,7 +121,8 @@ export default function SarkarCopilot() {
       if (enableTts) {
         speakHindi(replyText.replace(/[*#•]/g, ""));
       }
-    }, 600);
+      setIsThinking(false);
+    }, 450);
   };
 
   const handleApplyProposal = (p) => {
@@ -103,8 +142,9 @@ export default function SarkarCopilot() {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-slate-900 text-sm">Sarkar AI Copilot</h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
-                  Sarvam-105B Indic
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 flex items-center gap-1">
+                  <Sparkles className="w-2.5 h-2.5" />
+                  Sarvam AI Powered
                 </span>
               </div>
               <p className="text-[11px] text-slate-500">Conversational Kirana business teammate</p>
@@ -186,13 +226,33 @@ export default function SarkarCopilot() {
                     </div>
                   )}
 
-                  <div className={`text-[10px] mt-1 text-right ${isBot ? 'text-slate-400' : 'text-blue-200'}`}>
-                    {msg.time}
+                  <div className={`text-[10px] mt-1.5 flex items-center justify-end gap-1.5 ${isBot ? 'text-slate-400' : 'text-blue-200'}`}>
+                    {isBot && msg.isLiveSarvam && (
+                      <span className="font-semibold text-purple-600">Sarvam Indic LLM ·</span>
+                    )}
+                    <span>{msg.time}</span>
                   </div>
                 </div>
               </div>
             );
           })}
+
+          {/* Thinking / Streaming Indicator */}
+          {isThinking && (
+            <div className="flex gap-3 animate-in fade-in">
+              <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 text-xs shadow-xs">
+                <Bot className="w-4 h-4" />
+              </div>
+              <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-3.5 text-xs text-slate-600 flex items-center gap-2.5">
+                <div className="flex gap-1 items-center">
+                  <span className="w-2 h-2 rounded-full bg-purple-600 animate-bounce" style={{ animationDelay: '0ms' }} />
+                  <span className="w-2 h-2 rounded-full bg-purple-600 animate-bounce" style={{ animationDelay: '150ms' }} />
+                  <span className="w-2 h-2 rounded-full bg-purple-600 animate-bounce" style={{ animationDelay: '300ms' }} />
+                </div>
+                <span className="text-[11px] font-medium text-slate-500">Sarkar is consulting Sarvam Indic AI...</span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Suggested Queries Chips */}

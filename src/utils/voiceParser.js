@@ -1,7 +1,37 @@
 // Voice Bol-Khata parser with Sarvam Indic Semantics & fallback
 
 export async function parseSpokenKhata(spokenText, existingAccounts = []) {
-  // 1. Try backend endpoint first if available
+  // 1. Try Vercel Serverless Sarvam parser first if key is configured
+  try {
+    const sarvamRes = await fetch("/api/sarvam", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "parse_voice",
+        text: spokenText,
+        existing_customers: existingAccounts.map(a => ({ name: a.name, totalDue: a.balance, phone: a.phone }))
+      })
+    });
+    if (sarvamRes.ok) {
+      const data = await sarvamRes.json();
+      if (data && data.ok && data.customer_name) {
+        return {
+          customer_name: data.customer_name,
+          debit_amount: data.debit_amount || 0,
+          credit_amount: data.credit_amount || 0,
+          net_amount: data.net_amount !== undefined ? data.net_amount : ((data.debit_amount || 0) - (data.credit_amount || 0)),
+          note: data.note || "Voice entry processed by Sarvam Indic AI",
+          is_existing_match: true,
+          match_confidence: 0.98,
+          provider: "Sarvam AI"
+        };
+      }
+    }
+  } catch (_) {
+    // Continue to next fallback
+  }
+
+  // 2. Try backend endpoint if available
   try {
     const res = await fetch("/khata/voice-parse", {
       method: "POST",

@@ -7,6 +7,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/api/sarvam",
+      "destination": "/api/sarvam"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://wapas-backend.onrender.com/api/:path*"
     },
