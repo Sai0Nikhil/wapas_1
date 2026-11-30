@@ -4,3 +4,4 @@ dist/
 Thumbs.db
 .env
 .vercel
+browser_video_build/

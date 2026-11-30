@@ -1,0 +1,14 @@
+[Autonomous Kirana Merchant OS]
+Forty thousand rupees lost every single month — that is the harsh reality for thirteen million Indian Kirana store owners drowning in informal counter credit. At a busy Indian checkout, a merchant's hands are occupied weighing grains and handling cash; typing on a glass touchscreen is impossible. Meet Wapas: the voice-first Kirana Merchant OS built for Bharat.
+
+[Bol-Khata Hands-Free Voice Ledger]
+Meet Bol-Khata, the world's first voice-native Kirana ledger. At the counter, the shopkeeper simply speaks naturally in everyday Hindi: Ramesh bhai ko do sau pachas ka tel udhaar diya, aur unhone pichla pachas rupaye jama karwaya. Powered by Wispr Flow speech ingestion and Sarvam Indic AI, Wapas extracts the customer, splits the debit of two-fifty, the credit of fifty, and calculates a net balance addition in under two seconds — completely hands-free.
+
+[Mutual Trust 4G Soundbox]
+Immediate mutual trust is critical. The moment a customer settles credit or scans a QR, Wapas triggers a loud 4G Soundbox audio broadcast directly at the counter in vernacular Hindi. No disputes, no payment anxiety, verified in real-time.
+
+[Autonomous Recovery Tower]
+When UPI transactions fail or credit goes unpaid, Wapas's Autonomous Recovery Control Tower steps in. Operating under a strict fail-closed safety policy, Rule R-OWNER-LIMIT protects merchant cashflow by monitoring incident cases and drafting polite, relationship-preserving WhatsApp payment links.
+
+[Sarkar AI Indic Copilot]
+Merchants never have to navigate complicated menus. They simply ask Sarkar Copilot in Hindi, Telugu, Tamil, or English: Aaj ka hisaab batao. Powered by Sarvam AI, Sarkar delivers instant sales pulses, overdue credit breakdown, and inventory restocking proposals on the fly. Wapas: voice-first, built for Bharat, and production ready.
