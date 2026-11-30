@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mic, ShoppingBag, ShieldCheck, Bot, Sparkles, ArrowRight, Play, FileText, CheckCircle2, Radio, Zap } from 'lucide-react';
+import { Mic, ShieldCheck, Bot, Radio, Sparkles, ArrowRight, FileText } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function LandingPage({ onOpenTour }) {
@@ -36,10 +36,10 @@ export default function LandingPage({ onOpenTour }) {
           {/* Primary Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 mb-14">
             <button
-              onClick={() => setActiveTab("billing")}
+              onClick={() => setActiveTab("khata")}
               className="px-7 py-3.5 rounded-2xl bg-[#0B1C30] hover:bg-[#0051D5] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-blue-900/15 transition-all transform hover:-translate-y-0.5 active:scale-95"
             >
-              <span>Launch Merchant OS Console</span>
+              <span>Launch Bol-Khata Console</span>
               <ArrowRight className="w-4 h-4 text-cyan-300" />
             </button>
 
@@ -95,10 +95,10 @@ export default function LandingPage({ onOpenTour }) {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center mb-8">
           <h2 className="text-xs font-bold text-[#0051D5] uppercase tracking-widest mb-1">
-            Autonomous Retail System
+            Autonomous Voice & Fintech Pillars
           </h2>
           <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-            5 Integrated Modules Engineered for Kirana Realities
+            Engineered Specifically for Indian Kirana Counter Realities
           </h3>
         </div>
 
@@ -126,29 +126,7 @@ export default function LandingPage({ onOpenTour }) {
             </div>
           </div>
 
-          {/* Card 2: Counter POS */}
-          <div
-            onClick={() => setActiveTab("billing")}
-            className="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-400 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
-                <ShoppingBag className="w-5 h-5" />
-              </div>
-              <h4 className="font-bold text-sm text-slate-900 mb-1 group-hover:text-emerald-600 transition">
-                2. Counter POS Billing
-              </h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Rapid barcode scanning, itemized cart drawer, and dynamic Paytm UPI QR code generation with sound chime.
-              </p>
-            </div>
-            <div className="pt-4 flex items-center text-xs font-bold text-emerald-600">
-              <span>Open POS Billing</span>
-              <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-
-          {/* Card 3: Recovery Tower */}
+          {/* Card 2: Recovery Tower */}
           <div
             onClick={() => setActiveTab("recovery")}
             className="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-amber-400 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between"
@@ -158,7 +136,7 @@ export default function LandingPage({ onOpenTour }) {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-sm text-slate-900 mb-1 group-hover:text-amber-600 transition">
-                3. Recovery Control Tower
+                2. Recovery Control Tower
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
                 Automated resolution of bank timeouts and uncollected credit with polite, relationship-preserving WhatsApp links.
@@ -170,7 +148,7 @@ export default function LandingPage({ onOpenTour }) {
             </div>
           </div>
 
-          {/* Card 4: Sarkar AI Copilot */}
+          {/* Card 3: Sarkar AI Copilot */}
           <div
             onClick={() => setActiveTab("sarkar")}
             className="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-purple-400 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between"
@@ -180,7 +158,7 @@ export default function LandingPage({ onOpenTour }) {
                 <Bot className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-sm text-slate-900 mb-1 group-hover:text-purple-600 transition">
-                4. Sarkar AI Copilot
+                3. Sarkar AI Copilot
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
                 Conversational business copilot in Hindi, Telugu, Tamil, and English. Answers daily hisaab and manages inventory orders.
@@ -188,6 +166,28 @@ export default function LandingPage({ onOpenTour }) {
             </div>
             <div className="pt-4 flex items-center text-xs font-bold text-purple-600">
               <span>Talk to Sarkar AI</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </div>
+
+          {/* Card 4: Soundbox Live */}
+          <div
+            onClick={() => setActiveTab("soundbox")}
+            className="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-cyan-400 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-cyan-50 text-[#00BAF2] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <Radio className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-sm text-slate-900 mb-1 group-hover:text-[#00BAF2] transition">
+                4. Soundbox Live Telemetry
+              </h4>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Instant 4G mutual-trust audio broadcasts. Confirms verified repayments loudly at the counter in vernacular languages.
+              </p>
+            </div>
+            <div className="pt-4 flex items-center text-xs font-bold text-[#00BAF2]">
+              <span>View Soundbox Feed</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>

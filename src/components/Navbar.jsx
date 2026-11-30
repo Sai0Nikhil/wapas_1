@@ -1,18 +1,16 @@
 import React from 'react';
-import { Home, ShoppingBag, ShieldAlert, BookOpen, Bot, Radio, Sparkles } from 'lucide-react';
+import { Home, ShieldAlert, BookOpen, Bot, Radio, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function Navbar({ onOpenTour }) {
-  const { activeTab, setActiveTab, cart, cases } = useStore();
+  const { activeTab, setActiveTab, cases } = useStore();
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const pendingCasesCount = cases.filter(c => c.status === "AWAITING_OWNER").length;
 
   const tabs = [
     { id: "landing", label: "Overview", icon: Home },
-    { id: "billing", label: "POS Billing", icon: ShoppingBag, badge: cartCount > 0 ? cartCount : null },
-    { id: "recovery", label: "Recovery Tower", icon: ShieldAlert, badge: pendingCasesCount > 0 ? pendingCasesCount : null, badgeColor: "bg-amber-500" },
     { id: "khata", label: "Bol-Khata Ledger", icon: BookOpen },
+    { id: "recovery", label: "Recovery Tower", icon: ShieldAlert, badge: pendingCasesCount > 0 ? pendingCasesCount : null, badgeColor: "bg-amber-500" },
     { id: "sarkar", label: "Sarkar AI Copilot", icon: Bot },
     { id: "soundbox", label: "Soundbox Live", icon: Radio }
   ];

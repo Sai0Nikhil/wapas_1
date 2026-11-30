@@ -17,12 +17,12 @@
 
 ## ✨ Inbuilt Interactive Evaluator Tour (Try in 60s)
 
-To allow judges to experience every module without typing or setup, the portal features a **1-Click Guided Evaluator Tour** (click the **"✨ Try Inbuilt Examples"** button in the header):
+To allow judges to experience the voice-first merchant teammates without setup or typing, the portal features a **1-Click Guided Evaluator Tour** (click the **"✨ Try Inbuilt Examples"** button in the header):
 
 | Scenario | What It Simulates | Expected Output |
 |---|---|---|
 | **1. Hands-Free Voice Bol-Khata** | Merchant speaks: *"Ramesh bhai ko 250 ka tel udhaar diya, aur unhone pichla 50 rupaye jama karwaya"* | Realtime wave ingestion → Sarvam semantic parsing → Debit ₹250 / Credit ₹50 / Net +₹200 → Ramesh Kumar ledger updated → 4G Soundbox chime |
-| **2. Rush-Hour Counter POS Billing** | Rapid item checkout of staples (Atta ₹245 + Tata Salt ₹28) | Itemized cart drawer opens → Total ₹273 calculated → Dynamic Paytm UPI QR code modal with dual-tone audio chime |
+| **2. Soundbox 4G Telemetry Alert** | Simulated verified customer repayment (₹500 from Suresh Gowda) | Instant dual-tone electronic bell chime → Hindi voice alert: *"Paytm par 500 rupaye prapt hue"* → Verified telemetry logged |
 | **3. Autonomous Recovery Tower** | High-value failed payment Case `#CS-8921` (₹6,500 by Suresh Gupta) | Triggers Rule `R-OWNER-LIMIT` (>₹5,000 threshold) → Relationship-preserving Hindi WhatsApp reminder preview → 1-click owner approval token |
 | **4. Sarkar AI Retail Copilot** | Spoken inquiry: *"Aaj ka hisaab aur low stock batao"* | Bilingual pulse breakdown (sales, uncollected credit) → Low stock alert for Atta → Interactive vendor restocking card |
 
@@ -65,15 +65,14 @@ In the web portal under the **Khata** tab, click **`🎙️ Bol-Khata (Voice Ent
 
 ---
 
-## 📱 5-Module Merchant Operating System
+## 📱 4 Voice & Autonomy Pillars
 
 | Module | What It Does | Key Technology |
 |---|---|---|
-| **1. Counter POS Billing** | Rapid item checkout with instant product catalog, live camera barcode scanning, and dynamic Paytm QR code generation. | HTML5 Canvas QR, Web Audio Chime, Dynamic SVG |
+| **1. Bol-Khata Ledger** | Append-only credit ledger tracking customer debt, transaction history, and 0-30/31-60/61-90/90+ day credit aging buckets. | Wispr Flow Voice ASR, Sarvam Indic Parsing, SQLite |
 | **2. Recovery Control Tower** | Autonomous revenue recovery engine tracking failed UPI payments and uncollected credit with relationship-preserving Indic reminders. | Multi-dialect drafting, Fail-Closed Policy Engine |
-| **3. Bol-Khata Ledger** | Append-only credit ledger tracking customer debt, transaction history, and 0-30/31-60/61-90/90+ day credit aging buckets. | Wispr Flow Voice ASR, Sarvam Indic Parsing, SQLite |
-| **4. Sarkar AI Copilot** | Conversational business manager answering queries in Hindi, Telugu, Tamil, and English (*"Aaj ka hisaab batao"*). | Sarvam Indic model, SpeechSynthesis, Real store queries |
-| **5. Soundbox Live** | Live 4G telemetry simulation broadcasting verified payment audio alerts for mutual merchant-customer trust. | Web Audio API, Paytm Soundbox Chime Engine |
+| **3. Sarkar AI Copilot** | Conversational business manager answering queries in Hindi, Telugu, Tamil, and English (*"Aaj ka hisaab batao"*). | Sarvam Indic model, SpeechSynthesis, Real store queries |
+| **4. Soundbox Live** | Live 4G telemetry simulation broadcasting verified payment audio alerts for mutual merchant-customer trust. | Web Audio API, Paytm Soundbox Chime Engine |
 
 ---
 
@@ -107,15 +106,15 @@ wapas_1/
 │   ├── App.jsx                            # Core shell, navbar, tabs, toasts & footer
 │   ├── index.css                          # Tailwind CSS imports & Kirana animations
 │   ├── context/
-│   │   └── StoreContext.jsx               # Unified state (catalog, cart, khata, recovery, soundbox)
+│   │   └── StoreContext.jsx               # Unified state (khata, recovery, soundbox, sarkar)
 │   ├── components/
+│   │   ├── LandingPage.jsx                # Starting/Overview Hero Page with 1-line pitch
 │   │   ├── InbuiltExamplesTour.jsx        # 1-Click Interactive Guided Tour Modal
 │   │   ├── Navbar.jsx                     # Top navigation, status pill & tour trigger
-│   │   ├── PosBilling.jsx                 # Module 1: POS Billing & Dynamic QR Modal
+│   │   ├── KhataLedger.jsx                # Module 1: Bol-Khata Ledger & Voice Modal
 │   │   ├── RecoveryTower.jsx              # Module 2: Recovery Control Tower & Reminders
-│   │   ├── KhataLedger.jsx                # Module 3: Bol-Khata Ledger & Voice Modal
-│   │   ├── SarkarCopilot.jsx              # Module 4: Sarkar AI Copilot Chat (Multi-lingual)
-│   │   └── SoundboxLive.jsx               # Module 5: Soundbox 4G Telemetry Stream
+│   │   ├── SarkarCopilot.jsx              # Module 3: Sarkar AI Copilot Chat (Multi-lingual)
+│   │   └── SoundboxLive.jsx               # Module 4: Soundbox 4G Telemetry Stream
 │   └── utils/
 │       ├── sound.js                       # Web Audio API Paytm chime synth & TTS
 │       └── voiceParser.js                 # Client-side phonetic & regex voice parser

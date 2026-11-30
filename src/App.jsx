@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import Navbar from './components/Navbar';
-import PosBilling from './components/PosBilling';
 import RecoveryTower from './components/RecoveryTower';
 import KhataLedger from './components/KhataLedger';
 import SarkarCopilot from './components/SarkarCopilot';
@@ -58,9 +57,8 @@ function AppContent() {
       {/* Main View Area */}
       <main className="flex-1">
         {activeTab === "landing" && <LandingPage onOpenTour={() => setIsTourOpen(true)} />}
-        {activeTab === "billing" && <PosBilling />}
-        {activeTab === "recovery" && <RecoveryTower />}
         {activeTab === "khata" && <KhataLedger />}
+        {activeTab === "recovery" && <RecoveryTower />}
         {activeTab === "sarkar" && <SarkarCopilot />}
         {activeTab === "soundbox" && <SoundboxLive />}
       </main>

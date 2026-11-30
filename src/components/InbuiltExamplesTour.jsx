@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mic, ShoppingBag, ShieldCheck, Bot, Sparkles, Play, CheckCircle, ArrowRight, X } from 'lucide-react';
+import { Mic, Radio, ShieldCheck, Bot, Sparkles, Play, CheckCircle, ArrowRight, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { playPaytmChime, speakHindi } from '../utils/sound';
 import confetti from 'canvas-confetti';
@@ -61,37 +61,33 @@ export default function InbuiltExamplesTour({ isOpen, onClose }) {
       }
     },
     {
-      id: "pos_billing",
-      title: "2. Counter POS Billing & Dynamic QR",
-      tag: "Fast Checkout & Paytm Soundbox",
-      icon: ShoppingBag,
-      color: "from-emerald-600 to-teal-700",
-      badgeColor: "bg-emerald-100 text-emerald-800",
-      description: "High-speed checkout: scan items, auto-calculate cart totals, and generate dynamic Paytm UPI QR code with instant sound chime.",
-      actionLabel: "Run POS Checkout Flow",
+      id: "soundbox_alert",
+      title: "2. Soundbox 4G Telemetry Alert",
+      tag: "Mutual-Trust Audio Broadcast",
+      icon: Radio,
+      color: "from-cyan-600 to-blue-700",
+      badgeColor: "bg-cyan-100 text-cyan-800",
+      description: "When customer scans QR or settles credit, loud 4G speaker broadcasts: 'Paytm par 500 rupaye prapt hue' to eliminate payment distrust.",
+      actionLabel: "Run Soundbox Broadcast Flow",
       run: async () => {
         setIsRunning(true);
-        setActiveScenario("pos_billing");
-        setStepText("1/3: Navigating to Counter POS Billing...");
-        setActiveTab("billing");
+        setActiveScenario("soundbox_alert");
+        setStepText("1/3: Navigating to Soundbox Live Telemetry...");
+        setActiveTab("soundbox");
 
         await new Promise(r => setTimeout(r, 800));
-        setStepText("2/3: Scanning staples: Adding Atta (₹245) & Tata Salt (₹28) to cart...");
-        const atta = catalog.find(i => i.id === "prod_atta_5k");
-        const salt = catalog.find(i => i.id === "prod_salt");
-        if (atta) addToCart(atta);
-        if (salt) addToCart(salt);
+        setStepText("2/3: Receiving verified payment event: Suresh Gowda ₹500 repayment...");
+        playPaytmChime(500);
 
         await new Promise(r => setTimeout(r, 1200));
-        setStepText("3/3: Cart total calculated (₹273) · Ready for Paytm UPI QR payment!");
+        setStepText("3/3: Telemetry logged to verified event stream & speaker animation triggered!");
         confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
-        playPaytmChime(273);
 
         await new Promise(r => setTimeout(r, 1000));
         setIsRunning(false);
         setActiveScenario(null);
         onClose();
-        showToast("✓ POS checkout simulated! Cart drawer has itemized line totals.");
+        showToast("✓ Soundbox broadcast simulated! Verified repayment logged to stream.");
       }
     },
     {
