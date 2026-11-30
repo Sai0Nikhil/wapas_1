@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "name": "wapas-merchant-portal",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/commerce_shop.html"
+    },
+    {
+      "source": "/static/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/s/:slug",
+      "destination": "https://wapas-backend.onrender.com/s/:slug"
+    },
+    {
+      "source": "/pay/:path*",
+      "destination": "https://wapas-backend.onrender.com/pay/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://wapas-backend.onrender.com/api/:path*"
+    },
+    {
+      "source": "/khata/:path*",
+      "destination": "https://wapas-backend.onrender.com/khata/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

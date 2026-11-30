@@ -1,0 +1,14 @@
+[The ₹40,000 Kirana Crisis]
+Forty thousand rupees lost every single month. That is the harsh reality for thirteen million Indian Kirana store owners drowning in informal counter credit. Slips get lost, calculations get disputed. Why? Because at a busy Indian checkout, a merchant's hands are occupied weighing grains and handling cash. Typing customer names and numbers on a glass touchscreen is physically impossible.
+
+[Bol-Khata: Voice-First Ledger Innovation]
+Meet Wapas: the world's first voice-native Bol-Khata and autonomous revenue teammate. At the counter, the shopkeeper simply speaks naturally in everyday Hindi or Hinglish: Ramesh bhai ko do sau pachas ka tel udhaar diya, aur unhone pichla pachas rupaye jama karwaya. In under three hundred milliseconds, Wispr Flow captures the vernacular stream, and Sarvam Indic AI extracts the customer, splits the debit of two-fifty, the credit of fifty, and calculates a net addition of two hundred rupees. An instant acoustic confirmation rings aloud from the Paytm Soundbox so both merchant and customer hear it clearly, building immediate mutual trust.
+
+[Autonomous Recovery Control Tower]
+When UPI transactions fail or credit goes unpaid, Wapas's Autonomous Recovery Control Tower steps in. Operating under a strict fail-closed safety policy with an idempotency engine that guarantees zero duplicate charges, the AI continuously monitors fourteen incident cases, executing authorized recoveries and drafting relationship-preserving Indic reminders with a single tap.
+
+[Sarkar AI: Indic Conversational Copilot]
+Need instant store intelligence? Merchants don't navigate complex menus; they simply speak to Sarkar AI in Hindi, Telugu, or English: Aaj ka hisaab batao. Powered by Sarvam Indic AI, Sarkar provides real-time sales breakdowns, overdue alerts, and inventory intelligence on the fly.
+
+[Docker Reproducibility & Zero Secret Keys]
+Best of all, Wapas is one hundred percent Dockerized. Evaluators can clone the repository and run docker compose up with zero external secret keys required to boot. Built for India, voice-first, and production ready. Thank you for exploring Wapas.
